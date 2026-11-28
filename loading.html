@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>ISF Blue Lock</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#bg{position:fixed;inset:0;background:#000 url(banner.jpg) center/cover no-repeat}
+#bar{position:fixed;left:0;bottom:0;height:6px;width:0;background:#2f6bff;box-shadow:0 0 12px #2f6bff;transition:width .3s}
+#txt{position:fixed;right:20px;bottom:16px;color:#cfe0ff;font:600 15px Arial,sans-serif;text-shadow:0 0 6px #000}
+</style></head><body>
+<div id="bg"></div><div id="bar"></div><div id="txt">Chargement...</div>
+<script>
+function GameDetails(servername,serverurl,mapname,maxplayers,steamid,gamemode){
+  document.getElementById("txt").textContent=servername+" - "+mapname;
+}
+function SetFilesTotal(t){window.total=t}
+function SetFilesNeeded(n){if(window.total)document.getElementById("bar").style.width=((window.total-n)/window.total*100)+"%"}
+function SetStatusChanged(s){document.getElementById("txt").textContent=s}
+</script></body></html>
